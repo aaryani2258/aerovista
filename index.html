@@ -1,0 +1,249 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Aerovista - Live weather updates and five-day forecasts for cities around the world.">
+    <title>AEROVISTA | Live Weather Dashboard</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<header class="navbar">
+    <a href="#" class="logo"><span>A</span>EROVISTA</a>
+
+    <nav>
+        <a href="#weather">Weather</a>
+        <a href="#forecast">Forecast</a>
+        <a href="#about">About</a>
+    </nav>
+
+    <div class="live-status">
+        <span class="live-dot"></span>
+        LIVE WEATHER
+    </div>
+</header>
+
+<main>
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+        <span class="eyebrow">✦ YOUR PERSONAL WEATHER SPACE</span>
+
+        <h1>Discover the weather.<br>
+            <span>Plan your day.</span>
+        </h1>
+
+        <p>
+            Real-time weather conditions and five-day forecasts
+            to help you stay one step ahead.
+        </p>
+
+        <!-- SEARCH -->
+        <div class="search-area">
+            <div class="search-box">
+                <span class="search-icon">⌕</span>
+
+                <input
+                    type="text"
+                    id="cityInput"
+                    placeholder="Search city... e.g. Hyderabad"
+                    autocomplete="off"
+                    aria-label="Search for a city"
+                >
+
+                <button id="searchBtn" type="button">Search →</button>
+            </div>
+
+            <div class="suggestions" id="suggestions"></div>
+
+            <p class="search-hint">
+                Try Hyderabad, London, Tokyo, New York or Paris.
+            </p>
+        </div>
+    </section>
+
+    <!-- WEATHER DASHBOARD -->
+    <section class="dashboard" id="weather">
+
+        <div class="section-top">
+            <div>
+                <span class="eyebrow">CURRENT CONDITIONS</span>
+                <h2>Your weather overview</h2>
+            </div>
+
+            <button id="refreshBtn" class="refresh-btn" type="button">
+                ↻ Refresh
+            </button>
+        </div>
+
+        <!-- LOADING -->
+        <div class="state-message" id="loadingState" hidden>
+            <div class="loader"></div>
+            <p>Getting the latest weather...</p>
+        </div>
+
+        <!-- ERROR -->
+        <div class="error-message" id="errorState" role="alert" hidden>
+            <span>⚠</span>
+            <p id="errorText">Something went wrong. Please try again.</p>
+        </div>
+
+        <!-- EMPTY -->
+        <div class="empty-state" id="emptyState">
+            <div>☁</div>
+            <h3>Ready to explore the weather?</h3>
+            <p>Search for a city above to see its current weather and forecast.</p>
+        </div>
+
+        <!-- WEATHER CONTENT -->
+        <div id="weatherContent" hidden>
+
+            <div class="current-card">
+
+                <div class="current-left">
+                    <span class="location-label">CURRENT LOCATION</span>
+
+                    <h2 id="cityName">Hyderabad</h2>
+                    <p id="dateTime">Loading date...</p>
+
+                    <div class="temperature-row">
+                        <span id="weatherIcon" class="main-weather-icon">☀️</span>
+                        <div>
+                            <strong id="temperature">--°</strong>
+                            <p id="weatherDescription">Clear sky</p>
+                        </div>
+                    </div>
+
+                    <p class="feels-like">
+                        Feels like <span id="feelsLike">--°C</span>
+                    </p>
+                </div>
+
+                <div class="current-right">
+                    <div class="weather-circle">
+                        <div class="circle-inner">
+                            <span>WEATHER</span>
+                            <strong id="weatherCode">LIVE</strong>
+                            <small>CONDITIONS</small>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- WEATHER DETAILS -->
+            <div class="weather-details">
+
+                <div class="detail-card">
+                    <span class="detail-icon">💧</span>
+                    <div>
+                        <small>HUMIDITY</small>
+                        <strong id="humidity">--%</strong>
+                    </div>
+                </div>
+
+                <div class="detail-card">
+                    <span class="detail-icon">🌬️</span>
+                    <div>
+                        <small>WIND SPEED</small>
+                        <strong id="windSpeed">-- km/h</strong>
+                    </div>
+                </div>
+
+                <div class="detail-card">
+                    <span class="detail-icon">🌡️</span>
+                    <div>
+                        <small>APPARENT TEMP</small>
+                        <strong id="apparentTemp">--°C</strong>
+                    </div>
+                </div>
+
+                <div class="detail-card">
+                    <span class="detail-icon">☁️</span>
+                    <div>
+                        <small>CLOUD COVER</small>
+                        <strong id="cloudCover">--%</strong>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- FIVE DAY FORECAST -->
+            <div class="forecast-section" id="forecast">
+
+                <div class="section-top">
+                    <div>
+                        <span class="eyebrow">PLAN AHEAD</span>
+                        <h2>5-day forecast</h2>
+                    </div>
+                    <span class="forecast-label">UPCOMING DAYS</span>
+                </div>
+
+                <div class="forecast-grid" id="forecastGrid"></div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- ABOUT SECTION -->
+    <section class="about-section" id="about">
+        <span class="eyebrow">ABOUT AEROVISTA</span>
+
+        <h2>Weather insights.<br>
+            <span>Made simple.</span>
+        </h2>
+
+        <p>
+            AEROVISTA is a weather dashboard designed to make
+            weather information easy to explore. Search your
+            favourite cities, understand current conditions and
+            plan ahead with a five-day forecast.
+        </p>
+
+        <div class="about-features">
+            <div>
+                <strong>01</strong>
+                <h3>Live Updates</h3>
+                <p>Get the latest available weather information.</p>
+            </div>
+
+            <div>
+                <strong>02</strong>
+                <h3>Global Search</h3>
+                <p>Explore weather conditions across different cities.</p>
+            </div>
+
+            <div>
+                <strong>03</strong>
+                <h3>Easy Forecasts</h3>
+                <p>View upcoming weather conditions in one place.</p>
+            </div>
+        </div>
+    </section>
+
+</main>
+
+<footer>
+    <a href="#" class="logo"><span>A</span>EROVISTA</a>
+    <p>Explore the world, one forecast at a time.</p>
+    <small>
+        Weather data provided by Open-Meteo.
+        Built as a web development project.
+    </small>
+    <div class="copyright">
+        © 2026 AEROVISTA. All rights reserved.
+    </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
